@@ -1,0 +1,116 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOpBeqBb27DCsaXnMcp6lox",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/411piya/learning-ai/blob/main/emotion%20checker%20version%201\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "examples = [\n",
+        "    (\"i love this\", \"happy\"),\n",
+        "    (\"this is great fun\", \"happy\"),\n",
+        "    (\"i hate this\", \"sad\"),\n",
+        "    (\"this is so boring\", \"sad\"),\n",
+        "]\n",
+        "dict = {\"happy\":[],\n",
+        "        \"sad\":[]}\n",
+        "for pair in examples:\n",
+        "  dict[pair[1]] += pair[0].split()\n",
+        "while True:\n",
+        "  sentence = input(\"Input a sentence to see if it's happy or sad(or quit if you want to quit)\").lower()\n",
+        "  is_happy = False\n",
+        "  if sentence == \"quit\":\n",
+        "    break\n",
+        "  happy = 0\n",
+        "  sad = 0\n",
+        "  not_sure = False\n",
+        "  sentence = sentence.lower().split()\n",
+        "  for word in sentence:\n",
+        "    if word in dict[\"happy\"]:\n",
+        "      happy += 1\n",
+        "    if word in dict[\"sad\"]:\n",
+        "      sad += 1\n",
+        "  if happy > sad:\n",
+        "    print(\"the sentence is happy\")\n",
+        "    is_happy = True\n",
+        "  elif sad > happy:\n",
+        "    print(\"this sentence is sad\")\n",
+        "  else:\n",
+        "    print(\"i'm not sure\")\n",
+        "    not_sure = True\n",
+        "    is_happy = input(\"Was it happy or sad? \").lower() == \"happy\"\n",
+        "  if not_sure == False:\n",
+        "    correct = input(\"Was that right? yes or no: \").lower() == \"yes\"\n",
+        "    if correct != True:\n",
+        "      word = str(input(f\"what word(or words) made this sentence {'happy' if is_happy == False else 'sad'}\")).lower()\n",
+        "      word = word.split()\n",
+        "      dict['happy' if is_happy == False else 'sad'] += word\n",
+        "  if not_sure == True:\n",
+        "      word = str(input(f\"what word(or words) made this sentence {'happy' if is_happy == True else 'sad'}\")).lower()\n",
+        "      word = word.split()\n",
+        "      dict['happy' if is_happy == True else 'sad'] += word"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1ssSpe_57n-p",
+        "outputId": "36a54ce3-b2d9-4adf-b456-ef39b82e6807"
+      },
+      "execution_count": 43,
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "Input a sentence to see if it's happy or sad(or quit if you want to quit)it's so yummy\n",
+            "this sentence is sad\n",
+            "Was that right? yes or no: no\n",
+            "what word(or words) made this sentence happyyummy\n",
+            "Input a sentence to see if it's happy or sad(or quit if you want to quit)this pizza is yummy\n",
+            "the sentence is happy\n",
+            "Was that right? yes or no: yes\n",
+            "Input a sentence to see if it's happy or sad(or quit if you want to quit)this pizza is good\n",
+            "i'm nmot sure\n",
+            "Was it happy or sad? happy\n",
+            "what word(or words) made this sentence happygood\n",
+            "Input a sentence to see if it's happy or sad(or quit if you want to quit)u are good\n",
+            "the sentence is happy\n",
+            "Was that right? yes or no: yes\n",
+            "Input a sentence to see if it's happy or sad(or quit if you want to quit)this is annoying\n",
+            "i'm nmot sure\n",
+            "Was it happy or sad? sad\n",
+            "what word(or words) made this sentence sadannoying\n",
+            "Input a sentence to see if it's happy or sad(or quit if you want to quit)my brother is annoying\n",
+            "this sentence is sad\n",
+            "Was that right? yes or no: yes\n",
+            "Input a sentence to see if it's happy or sad(or quit if you want to quit)quit\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
